@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADINI BURAYA YAZ - Portfolyo</title>
+    <style>
+        /* ==========================================
+           1. GENEL TASARIM VE RENKLER (CSS)
+           ========================================== */
+        :root {
+            --bg-color: #f8fafc;        /* Arka plan rengi */
+            --card-bg: #ffffff;       /* Kartların arka planı */
+            --text-main: #1e293b;     /* Ana yazı rengi */
+            --text-muted: #64748b;    /* İkincil/soluk yazı rengi */
+            --primary: #3b82f6;       /* Vurgu rengi (Mavi) */
+            --primary-hover: #2563eb; /* Buton hover rengi */
+            --border-color: #e2e8f0;  /* Çizgi ve çerçeve rengi */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Sayfayı ortalayan ana kutu */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Bölümler için ortak stil */
+        section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 8px;
+        }
+
+        /* ==========================================
+           2. ÜST KISIM (HEADER / PROFİL)
+           ========================================== */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* Baş harf veya emoji için daire */
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            font-weight: bold;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .slogan {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        /* ==========================================
+           3. YETENEKLER BÖLÜMÜ (ETİKETLER)
+           ========================================== */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background-color: var(--bg-color);
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* ==========================================
+           4. PROJELER BÖLÜMÜ (KARTLAR)
+           Yeni proje eklemek için alttaki .project-card div'ini kopyala!
+           ========================================== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .project-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .project-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .project-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================
+           5. İLETİŞİM BÖLÜMÜ
+           ========================================== */
+        .contact-content {
+            text-align: center;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Küçük ekranlar (telefonlar) için uyum ayarları */
+        @media (min-width: 600px) {
+            .projects-grid {
+                grid-template-columns: 1fr 1fr; /* Geniş ekranlarda projeler 2 sütun olsun */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ana İçerik Taşıyıcısı -->
+    <div class="container">
+
+        <!-- 1. ÜST KISIM: Profil Fotoğrafı, İsim ve Slogan -->
+        <header>
+            <!-- Profil fotoğrafı yerine geçen baş harf veya emoji (Örn: 🚀 veya A) -->
+            <div class="profile-avatar">A</div>
+            <h1>ADINI BURAYA YAZ</h1>
+            <p class="slogan">Lise Öğrencisi / Yazılım Meraklısı</p>
+        </header>
+
+        <!-- 2. HAKKIMDA BÖLÜMÜ -->
+        <section id="hakkimda">
+            <h2>Hakkımda</h2>
+            <p>BURAYA KENDİN HAKKINDA 2-3 CÜMLELİK BİR TANITIM YAZISI YAZABİLİRSİN. ÖRNEĞİN: Yazılım geliştirmeyi seviyorum, web teknolojileri üzerine öğrenmeye devam ediyorum ve yeni projeler üretmekten keyif alıyorum.</p>
+        </section>
+
+        <!-- 3. YETENEKLERİM BÖLÜMÜ -->
+        <section id="yeteneklerim">
+            <h2>Yeteneklerim</h2>
+            <div class="skills-container">
+                <!-- Yeni yetenek eklemek için bir .skill-tag kopyala ve metni değiştir -->
+                <span class="skill-tag">HTML5</span>
+                <span class="skill-tag">CSS3</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Git & GitHub</span>
+            </div>
+        </section>
+
+        <!-- 4. PROJELERİM BÖLÜMÜ -->
+        <section id="projelerim">
+            <h2>Projelerim</h2>
+            <div class="projects-grid">
+                
+                <!-- PROJE 1 KARTI (Kopyalayıp çoğaltmak için en ideal blok) -->
+                <div class="project-card">
+                    <h3>PROJENİN ADI 1</h3>
+                    <p>Bu projede neler yaptığını, hangi teknolojileri kullandığını kısaca buraya yazabilirsin.</p>
+                </div>
+
+                <!-- PROJE 2 KARTI -->
+                <div class="project-card">
+                    <h3>PROJENİN ADI 2</h3>
+                    <p>İkinci projenin kısa açıklamasını ve ne amaçla geliştirildiğini buraya ekleyebilirsin.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 5. İLETİŞİM BÖLÜMÜ -->
+        <section id="iletisim">
+            <h2>İletişim</h2>
+            <div class="contact-content">
+                <p>Benimle iletişime geçmek için e-posta gönderebilir veya sosyal medya hesaplarımı inceleyebilirsin.</p>
+                <a href="mailto:epostan@ornek.com" class="contact-btn">E-posta Gönder</a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- JavaScript Alanı (Gerekirse ileride interaktif özellikler eklemek için) -->
+    <script>
+        // Şimdilik sadece basit bir karşılama konsol mesajı ekledik
+        console.log("Portfolyo sitesi başarıyla yüklendi!");
+    </script>
+</body>
+</html>
